@@ -52,3 +52,8 @@ header .btn{font-size:13px}
  .tour-links b{display:none}
  .tour-links a{font-size:12px}
 }
+
+.docker-help{padding:14px;border:1px solid #ffbcae;border-left:5px solid #c02722;border-radius:10px;background:#fff3ef;color:#8c241d}
+.docker-help strong{font-size:17px;color:#b01710}
+.docker-help ol{margin-top:10px}
+.docker-help a{text-decoration:underline;font-weight:600}

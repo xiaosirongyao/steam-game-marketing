@@ -117,3 +117,22 @@ document.addEventListener('click',e=>{
  if(action){visited.add(action.dataset.sample);document.getElementById('result').hidden=false}
  if(e.target.closest('[data-contact]'))contactAuthor()
 })
+
+function installGuide(){
+ const dialog=document.getElementById('contact');
+ const site='https://xiaosirongyao.github.io/steam-game-marketing/downloads/';
+ const anchor=(url,label,css='')=>`<a data-repo="true" class="${css}" href="${url}" target="_blank" rel="noreferrer">${label}</a>`;
+ dialog.innerHTML=`<div class="stack"><div class="between"><h2>${T('安装前请先看','Before installing')}</h2><button class="bare" data-close aria-label="${T('关闭','Close')}">✕</button></div>
+ <div class="docker-help"><strong>${T('用 Docker 高级版，必须先装好并启动 Docker Desktop！','Docker mode requires a running Docker Desktop engine.')}</strong>
+ <ol><li>${anchor('https://docs.docker.com/desktop/setup/install/windows-install/',T('下载 Windows 版 Docker Desktop（官网）','Get Docker Desktop for Windows'))} ↗</li>
+ <li>${T('安装后从开始菜单打开 Docker Desktop。等引擎显示运行中，保持它开启。','Install and open Docker Desktop. Wait until the Linux engine is running. Leave it open.')}</li>
+ <li>${T('再双击 Launchroom-Setup.exe，勾选 Docker，点「安装并打开」。','Then run Launchroom-Setup.exe, select Docker and click Install & open.')}</li></ol></div>
+ <p>${T('只做视频、写文案或看报表？直接运行同一个安装器，不勾选 Docker。','For editing, copy and reports, run the same installer with Docker unchecked.')}</p>
+ ${anchor(site+'Launchroom-Setup.exe',T('下载 Windows 安装器','Download Windows installer'),'btn primary')}
+ ${anchor(site+'steam-game-marketing.zip',T('下载 Codex / Claude Code 技能包','Get the Codex / Claude Code skill'),'btn')}
+ ${anchor('https://github.com/xiaosirongyao/steam-game-marketing#readme',T('查看项目、安装教程与校验值','Source, setup guide and checksums'))}
+ </div>`;
+ dialog.onclose=null;
+ dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+ dialog.showModal()
+}

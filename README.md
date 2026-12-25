@@ -4,7 +4,16 @@
 
 录屏会自动挑精彩片段，截图会做成静态画面视频。你检查好内容，再决定发到哪里。
 
-<a href="https://xiaosirongyao.github.io/steam-game-marketing/#zh/"><img src="https://xiaosirongyao.github.io/steam-game-marketing/try.svg" alt="免安装，点这里在线预演" width="214"></a> <a href="https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe"><img src="https://xiaosirongyao.github.io/steam-game-marketing/windows.svg" alt="下载 Windows 安装器" width="210"></a> <a href="https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip"><img src="https://xiaosirongyao.github.io/steam-game-marketing/skill.svg" alt="下载 Codex / Claude Code Skill" width="240"></a>
+> [!CAUTION]
+> **用 Docker 高级版，请先装好并启动 Docker Desktop，再双击本项目安装器！**
+>
+> 1. [点这里下载 Windows 版 Docker Desktop（官网）](https://docs.docker.com/desktop/setup/install/windows-install/)，按提示安装。提示重启时，先重启电脑。
+> 2. 从开始菜单打开 **Docker Desktop**，等引擎显示正在运行，保持它开启。
+> 3. 再双击 **Launchroom-Setup.exe**，勾选 Docker。看到「Docker 引擎运行中」后点「安装并打开」。
+>
+> **只想做视频、写文案或看报表？** 直接用基础版，不勾选 Docker 即可。
+
+<a href="https://xiaosirongyao.github.io/steam-game-marketing/#zh/"><img src="https://xiaosirongyao.github.io/steam-game-marketing/try.svg" alt="免安装，点这里在线预演" width="214"></a> <a href="https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe?v=f02da8d1b"><img src="https://xiaosirongyao.github.io/steam-game-marketing/windows.svg" alt="下载 Windows 安装器" width="210"></a> <a href="https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip?v=9662d6efd"><img src="https://xiaosirongyao.github.io/steam-game-marketing/skill.svg" alt="下载 Codex / Claude Code Skill" width="240"></a>
 
 [用一张截图试试](https://xiaosirongyao.github.io/steam-game-marketing/#zh/screenshot)　·　[看自动剪辑效果](https://xiaosirongyao.github.io/steam-game-marketing/#zh/workbench/1)　·　[试试怎么发帖](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts)　·　[看愿望单数据](https://xiaosirongyao.github.io/steam-game-marketing/#zh/analytics)　·　[English demo](https://xiaosirongyao.github.io/steam-game-marketing/#en/)
 
@@ -25,14 +34,14 @@
 
 | [看成片和文案](https://xiaosirongyao.github.io/steam-game-marketing/#zh/workbench/1) | [看渠道效果](https://xiaosirongyao.github.io/steam-game-marketing/#en/analytics) |
 | --- | --- |
-| [![中文看片页，横屏和竖屏预览](https://xiaosirongyao.github.io/steam-game-marketing/screens/02-review-zh.png)](https://xiaosirongyao.github.io/steam-game-marketing/#zh/workbench/1) | [![English analytics and wishlist trends](https://xiaosirongyao.github.io/steam-game-marketing/screens/03-analytics-en.png)](https://xiaosirongyao.github.io/steam-game-marketing/#en/analytics) |
+| [![中文看片页，横屏和竖屏预览](https://xiaosirongyao.github.io/steam-game-marketing/screens/02-review-zh.png?v=5e4cf4c14)](https://xiaosirongyao.github.io/steam-game-marketing/#zh/workbench/1) | [![English analytics and wishlist trends](https://xiaosirongyao.github.io/steam-game-marketing/screens/03-analytics-en.png?v=782a675a8)](https://xiaosirongyao.github.io/steam-game-marketing/#en/analytics) |
 
-[打开数据看板原图](https://xiaosirongyao.github.io/steam-game-marketing/screens/03-analytics-en.png) · 预演用的是示例游戏，按钮可以点，不用登录，不会读取你的文件或发帖。[下载离线演示](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/demo.html)也能双击体验。
+[打开数据看板原图](https://xiaosirongyao.github.io/steam-game-marketing/screens/03-analytics-en.png?v=782a675a8) · 预演用的是示例游戏，按钮可以点，不用登录，不会读取你的文件或发帖。[下载离线演示](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/demo.html)也能双击体验。
 
 ## 用自己的游戏试试
 
-- **Windows 10 / 11**　[下载安装器](https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe)，双击，填游戏名和 Steam 链接，按提示装好工具。以后点桌面图标就能打开。安装器尚未签名，可[核对校验值](dist/SHA256SUMS.txt)。
-- **Codex / Claude Code**　[下载 Skill](https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip) 解压，让它读 `SKILL.md`。也可以直接复制[完整搭建指令](references/build-brief.md)。
+- **Windows 10 / 11**　[下载安装器](https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe?v=f02da8d1b)，双击，填游戏名和 Steam 链接，按提示装好工具。以后点桌面图标就能打开。安装器尚未签名，可[核对校验值](dist/SHA256SUMS.txt)。
+- **Codex / Claude Code**　[下载 Skill](https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip?v=9662d6efd) 解压，让它读 `SKILL.md`。也可以直接复制[完整搭建指令](references/build-brief.md)。
 
 默认按游戏资料套用英文模板。想让它看懂画面再写文案，可以选装 Ollama 视觉模型。[完整图文教程 / English guide](GUIDE.md) · [GitHub 备用下载](dist/)
 

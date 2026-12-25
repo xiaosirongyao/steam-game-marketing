@@ -1,5 +1,6 @@
 """Local installation and launcher. Run from its own copy, never from a packaged skill."""
 from __future__ import annotations
+from contextlib import contextmanager
 import argparse, hashlib, json, os, secrets, shutil, socket, subprocess as sp, sys, time, urllib.request, webbrowser
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
@@ -9,9 +10,42 @@ WIN = os.name=='nt'
 VENV = ROOT/'.venv'/('Scripts/python.exe' if WIN else 'bin/python')
 def say(s):
     print(s,flush=True)
-def free(want):
+@contextmanager
+def setup_lock():
+    # A second wizard can finish its profile before the first Docker build binds its ports.
+    if not WIN:
+        yield
+        return
+    import msvcrt
+    with (ROOT.parent/'.launchroom-setup.lock').open('a+b') as f:
+        f.seek(0)
+        msvcrt.locking(f.fileno(),msvcrt.LK_LOCK,1)
+        try:
+            yield
+        finally:
+            f.seek(0)
+            msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
+
+def reserved_ports():
+    used=set()
+    for sibling in ROOT.parent.iterdir():
+        if sibling==ROOT or not sibling.name.isdecimal() or sibling.is_symlink():continue
+        try:
+            env=sibling/'.env'
+            if env.is_symlink() or not (sibling/'start.py').is_file() or not env.is_file():continue
+            with env.open(encoding='utf8') as f:
+                for line in f:
+                    key,_,val=line.strip().partition('=')
+                    if key in ('APP_PORT','N8N_PORT') and val.isdigit():used.add(int(val))
+        except (OSError,UnicodeError):
+            continue
+    return used
+
+def free(want, reserved=()):
     for p in range(want, want+100):
+        if p in reserved:continue
         with socket.socket() as so:
+            if WIN:so.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
             try: so.bind(('127.0.0.1',p))
             except OSError: continue
             return p
@@ -29,7 +63,8 @@ def setup(a):
         a.name,a.appid,a.tagline,a.lang,a.docker,a.ai=[j[k] for k in ['name','appid','tagline','lang','docker','ai']]
     if not (a.name and a.name.strip() and len(a.name)<=90 and a.appid and a.appid.isascii() and a.appid.isdigit() and 0<int(a.appid)<2**32):
         raise SystemExit('Enter a game name and numeric AppID / 请填写游戏名和数字 AppID')
-    port=free(18760)
+    reserved=reserved_ports()
+    port=free(18760,reserved)
     uid=secrets.token_hex(6)
     provider='ollama' if a.ai else 'local'
     cfg=dict(STUDIO_ID=uid,DESKTOP_AUTH='true',LANGUAGE=a.lang,APP_PORT=port,APP_BASE_URL=f'http://127.0.0.1:{port}',
@@ -39,7 +74,7 @@ def setup(a):
         AUTO_PUBLISH='false',ALLOW_SIMULATED_TEST_ASSETS='false',AI_PROVIDER=provider,VISION_PROVIDER=provider,
         AUTO_SCAN_ENABLED='false',OLLAMA_MODEL='qwen2.5vl:3b',VISION_MODEL='qwen2.5vl:3b',
         AI_FALLBACK_TO_MOCK='false',STUDIO_ENGINE='docker' if a.docker else 'local',
-        N8N_PORT=free(15678) if a.docker else 0,COMPOSE_PROJECT_NAME='sma'+uid)
+        N8N_PORT=free(15678,reserved) if a.docker else 0,COMPOSE_PROJECT_NAME='sma'+uid)
     for k in ['SECRET_KEY','ADMIN_PASSWORD','API_KEY','POSTGRES_PASSWORD','N8N_ENCRYPTION_KEY']:
         cfg[k]=secrets.token_hex(32)
     Path('data').mkdir(exist_ok=True)
@@ -52,10 +87,25 @@ def setup(a):
     return read()
 def run(*args):
     sp.run([str(v) for v in args],check=True)
+def check_docker():
+    try:
+        engine=sp.run(['docker','version','--format','{{.Server.Os}}'],capture_output=True,text=True,timeout=12)
+        if engine.returncode or engine.stdout.strip()!='linux':raise OSError('Engine unavailable')
+        sp.run(['docker','compose','version','--short'],capture_output=True,check=True,timeout=12)
+    except (OSError,sp.SubprocessError):
+        raise SystemExit('请安装并打开 Docker Desktop，等 Linux 引擎运行后重试。/ Start Docker Desktop and wait for its Linux engine. https://docs.docker.com/desktop/setup/install/windows-install/') from None
+
+def compose_up(build=False):
+    check_docker()
+    try:
+        run('docker','compose','up','-d',*(['--build'] if build else []))
+    except sp.CalledProcessError:
+        raise SystemExit('Docker 启动失败，检查上方的下载或端口报错。/ Check the download or port error above.') from None
+
 def deps(cfg):
     if cfg['STUDIO_ENGINE']=='docker':
         say('Starting Docker / 启动容器')
-        run('docker','compose','up','-d','--build')
+        compose_up(build=True)
         return
     for tool in ['ffmpeg','ffprobe']:
         if not shutil.which(tool): raise SystemExit('Missing / 缺少 '+tool)
@@ -75,10 +125,12 @@ def health(cfg):
     except Exception: return False
 def launch(cfg,a):
     if not health(cfg):
-        if free(int(cfg['APP_PORT']))!=int(cfg['APP_PORT']): raise SystemExit('Port in use / 端口冲突，请关闭占用此端口的程序后重试')
         if cfg['STUDIO_ENGINE']=='docker':
-            run('docker','compose','up','-d')
+            # Docker binds the port before FastAPI is ready. Wait for our own studio ID.
+            if a.action!='install':compose_up()
+            say('Waiting for the studio / 正在等待工作台启动')
         else:
+            if free(int(cfg['APP_PORT']))!=int(cfg['APP_PORT']):raise SystemExit('Port in use / 本机端口冲突，请检查端口')
             if not VENV.is_file(): raise SystemExit('Run install first / 请先安装')
             Path("logs").mkdir(exist_ok=True)
             flags={'creationflags':0x08000000} if WIN else {'start_new_session':True}
@@ -127,7 +179,7 @@ def main():
     if sys.version_info<(3,11):raise SystemExit("Install Python 3.12 / 请安装 Python 3.12")
     if a.action!='install' and not ENV.exists():raise SystemExit('Run install first / 请先安装')
     if a.action=='install':
-        cfg=setup(a)
+        with setup_lock():cfg=setup(a)
         if cfg.get('AI_PROVIDER')=='ollama' and not Path('data/.model-ready').exists():
             say('Ollama · qwen2.5vl:3b')
             run('ollama','pull','qwen2.5vl:3b')

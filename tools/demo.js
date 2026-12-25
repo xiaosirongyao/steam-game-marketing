@@ -18,10 +18,9 @@ function paint(){
  indicator.tabIndex=0;indicator.setAttribute('role','button');
  indicator.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();notice()}};
  document.querySelector('header .row').insertAdjacentHTML('afterbegin','<button class="bare" data-contact>'+T('联系作者','Contact')+'</button>');
- if(location.protocol==='https:'){
-  const repo=document.createElement('a');repo.href='https://github.com/xiaosirongyao/steam-game-marketing#readme';repo.target='_blank';repo.rel='noreferrer';repo.className='btn';repo.textContent=T('安装与源码 ↗','Get the app ↗');repo.dataset.repo='true';
-  document.querySelector('header .row').prepend(repo)
- }
+ const get=document.createElement('button');
+ get.className='btn';get.textContent=T('下载安装','Get the app');get.onclick=installGuide;
+ document.querySelector('header .row').prepend(get);
  if(p==='/assets'||p==='/')clip=1;
  if(p==='/contact')contactAuthor();
  document.querySelectorAll('input[type=date]').forEach(i=>i.removeAttribute('required'));
