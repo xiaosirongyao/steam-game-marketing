@@ -39,7 +39,7 @@ Start with one screenshot or gameplay clip. Get English captions, a landscape an
 
 **Docker users** · [Install Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/), launch it, wait until the Linux engine is running and leave it open. Only then run Launchroom-Setup.exe. For basic editing, leave Docker unchecked.
 
-**[在线试用中文界面](https://xiaosirongyao.github.io/steam-game-marketing/#zh/)　·　[Try the English demo](https://xiaosirongyao.github.io/steam-game-marketing/#en/)　·　[Windows 安装器](https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe?v=e59776e22)　·　[Agent Skill ZIP](https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip?v=d37de2492)**
+**[在线试用中文界面](https://xiaosirongyao.github.io/steam-game-marketing/#zh/)　·　[Try the English demo](https://xiaosirongyao.github.io/steam-game-marketing/#en/)　·　[Windows 安装器](https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe?v=e59776e22)　·　[Agent Skill ZIP](https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip?v=27ef495f3)**
 
 把一段实机录像做成横竖两版短片，检查英文文案，为每个渠道生成独立 Steam 链接。投放后导入 Steamworks 报表，看看哪些视频带来了愿望单。右上角的 **中文 / English** 可以随时切换。
 
@@ -58,7 +58,7 @@ Try the sample flow above, click a preview to see an illustrated motion sample, 
 | 使用场景 / Choose | 获取方式 / Get it | 安装后 / Result |
 | --- | --- | --- |
 | Windows 10/11 电脑 | [Launchroom-Setup.exe](https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe?v=e59776e22) | 图形向导、每款游戏一个桌面入口 / Guided setup and shortcut |
-| Codex、Claude Code | [steam-game-marketing.zip](https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip?v=d37de2492) | Skill、内置应用源码、安装脚本及离线演示 / Runnable template and offline demo |
+| Codex、Claude Code | [steam-game-marketing.zip](https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip?v=27ef495f3) | Skill、内置应用源码、安装脚本及离线演示 / Runnable template and offline demo |
 | 只想粘贴需求 / Prompt only | [完整搭建指令](references/build-brief.md) | 给编程 Agent 的独立实现规格 / Standalone build specification |
 
 ### A · Windows
