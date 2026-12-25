@@ -43,4 +43,9 @@ if (root/'SKILL.md').exists():
                        *sorted((root/'scripts').glob('*.py')),*source(),*sorted((studio/'tests').glob('*.py'))],root.parent)
     (dist/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in
         [dist/'Launchroom-Setup.exe',dist/'steam-game-marketing.zip',root/'demo.html']),encoding='utf8')
+    # Keep the two Pages downloads byte-identical to the public distribution.
+    downloads=root/'docs/downloads'
+    downloads.mkdir(parents=True,exist_ok=True)
+    for name in ('Launchroom-Setup.exe','steam-game-marketing.zip'):
+        (downloads/name).write_bytes((dist/name).read_bytes())
 print('Built', (dist/'Launchroom-Setup.exe').stat().st_size)

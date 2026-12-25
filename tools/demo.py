@@ -34,8 +34,17 @@ settings=Obj(game_name='Ember Coast',steam_app_id='000000',showcase=True,game_st
 labels={'x':'X / Twitter','youtube_shorts':'YouTube Shorts','tiktok':'TikTok'}
 assets=[Obj(id=i+1,filename=n,kind='video',duration=duration,status='analyzed') for i,(n,duration) in enumerate([('sunset-crossing.mp4',92),('tidepool-run.mov',65),('cliffside-trail.mp4',128)])]
 packs=[Obj(id=i+1,title=n,asset=assets[i],status=['pending_review','pending_review','approved'][i],platform_variants={},ai_provider='ollama',demo_thumb='ART'+str(i)+'HERE',created_at=date(2026,9,21-i)) for i,n in enumerate(['The last ferry at sunset','Escape the rising tide','A trail through the cliffs'])]
+assets.append(Obj(id=4,filename='island-sunset.png',kind='image',duration=None,status='analyzed'))
+packs.append(Obj(id=4,title='One sunset, a hundred islands',asset=assets[-1],status='pending_review',platform_variants={},ai_provider='ollama',demo_thumb='ART0HERE',created_at=date(2026,9,21)))
+hooks=[
+    ('One last crossing before the sun goes down.', 'Find your way between the islands before nightfall.', 'Would you wait for the last ferry?'),
+    ('The tide is rising. So is your heart rate.', 'Race the tide to the last safe island.', 'How far can you run before the sea catches you?'),
+    ('A narrow trail. A coast full of secrets.', 'Follow the cliff path to a hidden cove.', 'Would you take the shortcut along the cliffs?'),
+    ('A scarf in the wind, a sunset over the islands. Where would you go next?', 'Catch the last light over a hundred islands.', 'Pick an island before the sun goes down. Which one?'),
+]
 def posts_for(p):
-    return [Obj(id=i+1,title=p.title,pack_id=p.id,platform=k,status='pending_approval',tracking_url=settings.game_store_url+f'?utm_source={k}&utm_content=pack{p.id}_{k}',variant_text=phrase+' Explore Ember Coast on Steam. #IndieGame') for i,(k,phrase) in enumerate(zip(labels,['One last crossing before the sun goes down.','Find your way between the islands before nightfall.','Would you wait for the last ferry?']))]
+    return [Obj(id=i+1,title=p.title,pack_id=p.id,platform=k,status='pending_approval',tracking_url=settings.game_store_url+f'?utm_source={k}&utm_content=pack{p.id}_{k}',variant_text=phrase+' Explore Ember Coast on Steam. #IndieGame') for i,(k,phrase) in enumerate(zip(labels,hooks[p.id-1]))]
+examples={p.id:dict(title=p.title,thumb=int(p.demo_thumb[3]),posts={q.platform:[q.variant_text,q.tracking_url] for q in posts_for(p)}) for p in packs}
 def metrics(n):
     end=date(2026,9,21)
     counts=[120,201,162,320,272,384,331,250,412,297,343,482,358,437]
@@ -50,7 +59,7 @@ def metrics(n):
     by=[Obj(key=k,wishlists=split(wl)[i],visits=split(visits)[i],impressions=split(visits*46)[i],clicks=split(int(visits*1.28))[i],spend=[72,35,0][i],purchases=split(wl//6)[i],has_steam=True,has_social=True) for i,k in enumerate(['youtube_shorts','tiktok','x'])]
     daily=[dict(visits=x,date=str(end-timedelta(days=n-1-i))) for i,x in enumerate(counts)]
     d=Obj(visits=visits,tracked_visits=tracked,wishlists=wl,tracked_rate=round(wl/tracked*100,2))
-    content=[Obj(pack_id=p.id,title=p.title,wishlists=by[i].wishlists,utm_content=f'pack{p.id}_{by[i].key}') for i,p in enumerate(packs)]
+    content=[Obj(pack_id=p.id,title=p.title,wishlists=by[i].wishlists,utm_content=f'pack{p.id}_{by[i].key}') for i,p in enumerate(packs[:3])]
     return dict(days=n,max_wl=by[0].wishlists,max_visits=max(counts),summary=Obj(totals=d,by_source=by,platform_labels=labels,period=Obj(start=daily[0]['date'],end=str(end)),content_attribution=content,daily=daily))
 pages={}
 for lang in ['en','zh']:
@@ -60,7 +69,7 @@ for lang in ['en','zh']:
         html=re.sub(r'\s+',' ',html)
         html=html.replace(' required','').replace('type="file"','type="button" value="'+('Select sample' if lang=='en' else '选择示例')+'"')
         pages[lang+path]=html
-    page('/','workbench',sources=assets,packs=packs)
+    page('/','workbench',sources=assets[:3],packs=packs)
     page('/assets','assets',assets=assets)
     for p in packs:
         page('/workbench/'+str(p.id),'workbench_review',pack=p,cuts={'横版':'v','竖版':'p'},labels=labels,rows=[dict(post=q,eligible=True,mode='export') for q in posts_for(p)])
@@ -72,10 +81,11 @@ for lang in ['en','zh']:
     page('/posts','posts',posts=sum([posts_for(p) for p in packs],[]))
     page('/settings','settings',ai_config=Obj(vision_model='qwen2.5vl:3b',max_frames=3),vision_capability=Obj(vision=True))
 html="""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Launchroom · Demo</title><style>"""+(APP/'static/app.css').read_text(encoding='utf8')+"""
+"""+(ROOT/'tools/demo.css').read_text(encoding='utf8')+"""
 dialog{width:min(92%,510px);padding:27px;border:0;border-radius:18px;color:inherit}dialog::backdrop{background:#10122a80}dialog button{margin-top:18px}dialog p{margin-top:10px}.demo{cursor:pointer}.row input[type=button]{cursor:pointer}
-</style></head><body><div id="screen"></div><dialog id="box"><h2></h2><p></p><button class="primary"></button></dialog><script>
-const pages="""+json.dumps(pages,ensure_ascii=False)+''',art='''+json.dumps(art)+''';
-'''+(ROOT/'tools/demo.js').read_text(encoding='utf8')+'</script></body></html>'
+</style></head><body><div id="screen"></div><dialog id="contact"></dialog><dialog id="box"><h2></h2><p></p><button class="primary"></button></dialog><script>
+const pages="""+json.dumps(pages,ensure_ascii=False)+''',art='''+json.dumps(art)+''',examples='''+json.dumps(examples,ensure_ascii=False)+''';
+'''+(ROOT/'tools/tour.js').read_text(encoding='utf8')+'\n'+(ROOT/'tools/demo.js').read_text(encoding='utf8')+'</script></body></html>'
 (ROOT/'demo.html').write_bytes(html.encode('utf8'))
 (ROOT/'docs').mkdir(exist_ok=True)
 (ROOT/'docs/index.html').write_bytes(html.encode('utf8'))
