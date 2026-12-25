@@ -1,116 +1,45 @@
-# Launchroom · Steam 游戏海外营销助手
+# Launchroom · Steam 游戏海外宣发助手
 
-**[在线试用中文界面](https://xiaosirongyao.github.io/steam-game-marketing/#zh/)　·　[Try the English demo](https://xiaosirongyao.github.io/steam-game-marketing/#en/)　·　[Windows 安装器](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/dist/Launchroom-Setup.exe)　·　[Agent Skill ZIP](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/dist/steam-game-marketing.zip)**
+**给它一张游戏截图或一段录屏，一键生成英文宣传文案、横竖版视频和 Steam 商店链接。**
 
-把一段实机录像做成横竖两版短片，检查英文文案，为每个渠道生成独立 Steam 链接。投放后导入 Steamworks 报表，看看哪些视频带来了愿望单。右上角的 **中文 / English** 可以随时切换。
+录屏会自动挑精彩片段，截图会做成静态画面视频。你检查好内容，再决定发到哪里。
 
-Turn one gameplay recording into landscape and portrait cuts. Review English copy for X, YouTube Shorts and TikTok, export locally, then compare attributed wishlists from Steamworks reports. Switch languages in the top right without changing workspaces.
+<a href="https://xiaosirongyao.github.io/steam-game-marketing/#zh/"><img src="https://xiaosirongyao.github.io/steam-game-marketing/try.svg" alt="免安装，点这里在线预演" width="214"></a> <a href="https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe"><img src="https://xiaosirongyao.github.io/steam-game-marketing/windows.svg" alt="下载 Windows 安装器" width="210"></a> <a href="https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip"><img src="https://xiaosirongyao.github.io/steam-game-marketing/skill.svg" alt="下载 Codex / Claude Code Skill" width="240"></a>
 
-![English workspace with a video upload area and three fictional projects](docs/screens/01-workspace-en.png)
+[用一张截图试试](https://xiaosirongyao.github.io/steam-game-marketing/#zh/screenshot)　·　[看自动剪辑效果](https://xiaosirongyao.github.io/steam-game-marketing/#zh/workbench/1)　·　[试试怎么发帖](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts)　·　[看愿望单数据](https://xiaosirongyao.github.io/steam-game-marketing/#zh/analytics)　·　[English demo](https://xiaosirongyao.github.io/steam-game-marketing/#en/)
 
-## 先点一点 · Try it before installing
+## 哪些平台能发？
 
-[进入互动演示](https://xiaosirongyao.github.io/steam-game-marketing/) → **Choose video** → **Create cuts** → **Review cuts**。切到中文，展开三条渠道文案，模拟导出。点左侧「营销分析」切换 7、14、28、90 天，再到「追踪链接」给视频生成一个网址。
+**素材自动做好，公开发帖由你决定。** 目前不支持全自动公开发布。
 
-Try the sample flow above, click a preview to see an illustrated motion sample, or open **Connections** to rehearse consent. The demo uses the fictional game *Ember Coast*. It never reads your files, connects accounts, renders real video or sends posts. [Download demo.html](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/demo.html) for a single-file offline tour. Save it locally and double-click. Screenshots below come from that demo, using the same templates as the app.
-
-## 两种安装方式 · Two ways to install
-
-| 使用场景 / Choose | 获取方式 / Get it | 安装后 / Result |
-| --- | --- | --- |
-| Windows 10/11 电脑 | [Launchroom-Setup.exe](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/dist/Launchroom-Setup.exe) | 图形向导、每款游戏一个桌面入口 / Guided setup and shortcut |
-| Codex、Claude Code | [steam-game-marketing.zip](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/dist/steam-game-marketing.zip) | Skill、内置应用源码、安装脚本及离线演示 / Runnable template and offline demo |
-| 只想粘贴需求 / Prompt only | [完整搭建指令](references/build-brief.md) | 给编程 Agent 的独立实现规格 / Standalone build specification |
-
-### A · Windows
-
-1. 双击安装器，填游戏名和 Steam 商店链接或数字 AppID。英文卖点可留空。Double-click the installer. Enter the game name and store URL or numeric AppID. An English tagline is optional.
-2. 默认使用 SQLite 和 FFmpeg。根据提示检查 Python 3.12、FFmpeg 和 ffprobe。缺少时选择 WinGet 或官网安装，随后重新检测。Use **Refresh** after installing missing tools. The first setup requires internet access for dependencies.
-3. 可选 Ollama 视觉模型和 Docker 高级模式见下表。先打开选中的服务，再点「安装并打开」。The wizard installs into `%LOCALAPPDATA%\Launchroom\<AppID>`. It creates a desktop shortcut and opens your local browser.
-4. 首次可跳过账号，直接点「先去剪辑」。关闭浏览器后本机服务仍可运行。再次双击桌面图标可重新打开、查看文件夹或停止服务。Skip connections to edit locally. Reopen from the shortcut to manage the service. A one-time launch link expires in two minutes.
-
-安装器尚未数字签名。核对[文件校验值](dist/SHA256SUMS.txt)和[安装器源码](windows/Setup.cs)。若设备策略不允许运行未签名应用，使用下方源码方式。The installer is unsigned. Verify the checksums or use the source setup. Keep your operating system protections enabled.
-
-### B · Codex / Claude Code
-
-解压 ZIP，保留整个 `steam-game-marketing` 文件夹。任选一种路径。Extract the whole folder under the relevant skill directory. Restart your agent if discovery requires it.
-
-| Agent | 个人目录 / Personal folder | 调用 / Invoke |
-| --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/steam-game-marketing/` | `$steam-game-marketing` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/steam-game-marketing/` | `/steam-game-marketing` |
-
-也可以直接让 Agent 读取解压目录中的 [SKILL.md](SKILL.md)，把下面一段给它。You can also point the agent at the extracted SKILL.md and give it this request.
-
-> 用这个 Skill 搭建我的 Steam 游戏海外营销工作台。先检查本机依赖，缺少游戏名或商店链接时问我。默认使用本地剪辑，建立独立工作区，打开浏览器后教我连接平台。未经我单独确认，不上传任何素材或发帖。
->
-> Set up my Steam marketing workspace using this skill. Check dependencies, ask for any missing game name and Steam URL, then launch an isolated local workspace. Walk me through official sign-in. Do not upload or publish anything without separate approval.
-
-在 Skill 根目录也能直接执行下列命令。替换游戏名称和 AppID。Run from the skill root with your own name and ID.
-
-```sh
-python -B -X utf8 scripts/install.py --appid 123456 --name "Your game" --lang en
-```
-
-默认工作区为 `~/Launchroom/<AppID>`，与图形安装器的目录独立。两种方式任选其一。工作区内运行 `python start.py open`、`python start.py status`、`python start.py stop`。Use one installation method per workspace. Add `--prepare-only` for offline preparation. Later run `python start.py install --profile setup.json` in the prepared folder.
-
-## 录像变成短片 · From footage to clips
-
-![中文版横屏和竖屏看片页面，显示三条渠道文案和导出按钮](docs/screens/02-review-zh.png)
-
-- **上传 / Import**　支持 MP4、MOV、MKV、WEBM、AVI、M4V。单文件上限 2 GiB。可从素材库导入截图和开发日志，或扫描 `data/assets`。Repeated files are detected by content. A text log does not produce fake footage.
-- **剪辑 / Edit**　默认 45 秒起自动选段，按场景切换、帧间运动和音量评分，最多拼接三个十秒片段。短片直接转码并限长。Silent video is supported. These signals can miss a quiet moment. Review the result before sharing.
-- **出片 / Render**　1280 × 720 横版、1080 × 1920 竖版 MP4。优先保留游戏界面和边缘内容，画幅差异较大时会补边。Includes covers, thumbnails and promotional SRT captions from the copy, without speech transcription.
-- **文案 / Copy**　默认利用游戏资料填充英文模板。可选视觉模型在剪辑后分析抽帧生成文案。Agent 也可以用[成片入库接口](references/editorial.md)提交人工选段和重剪。Local templates work without a model. Vision analysis is separate from highlight selection.
-- **审核 / Review**　点开每个渠道检查对应文案、链接、画面、音轨使用权和商业披露。确认导出到 `data/outputs/drafts`，包含视频、post.txt 和 post.json。Exports stay local. Covers and SRT files are available from the source detail page.
-
-## 数据看板 · Measure results
-
-![English channel analytics with separate total and tracked visit counts](docs/screens/03-analytics-en.png)
-
-为每个视频和渠道使用不同链接。在 Steamworks 选择游戏，打开「营销与曝光 → UTM 分析」，下载每日 CSV，在「连接平台」导入。可比较曝光、点击、总访问、跟踪访问、归因愿望单、购买与成本。社交平台曝光等需另行导入，表头如下。
-
-Use a dated Steamworks UTM CSV, not the geographic summary. Social impressions, clicks and spend require a separate CSV. Match platform and content_id to the tracking link. Keep costs in the same currency.
-
-```csv
-date,platform,campaign,content_id,impressions,clicks,spend
-2026-09-21,youtube_shorts,demo_week,pack1_youtube_shorts,1000,42,0
-```
-
-看板用归因愿望单除以跟踪访问量。缺少跟踪访问量时显示「—」。重新导入同一日期和 UTM 组合会更新记录。Steam 转化数据在访问发生四天后结算。此处读取导出报表，不自动登录或同步所有销售和全站愿望单数据。详见[统计口径](references/metrics.md)和 [Steamworks 官方说明](https://partner.steamgames.com/doc/marketing/utm_analytics)。
-
-The dashboard distinguishes clicks, total visits and tracked visits. Its rate uses tracked visits as the denominator. Recent conversions may still change. Generate daily and weekly Markdown reports in Analytics. The weekly report covers the last seven complete UTC days.
-
-## 授权指引 · Sign-in and sharing
-
-![中文连接向导，按顺序展示 Steam 报表、Buffer 频道和模拟授权](docs/screens/04-connect-zh.png)
-
-第三方密码、验证码只在对应官网输入。工作台不接收第三方密码。**连接账号不触发自动发帖。** Buffer 是网页服务，无需下载安装。
-
-1. 打开 [Buffer](https://publish.buffer.com/)，选择 **+ New → Connect a New Channel**，在对应社交平台的授权页核对账号和权限。Sign in on the network’s official page and verify the connected profile in Buffer.
-2. 只做本地导出可跳过 OAuth。直传需要注册的公共 OAuth Client ID 和与当前工作区匹配的回调地址。本发行包未绑定开发者账号。具体步骤见[连接指南](references/connections.md)。If public app registration or the loopback redirect is unavailable, upload exported files manually.
-3. 授权成功后，在看片页选频道，明确同意后才向 Buffer 发送 X 或 YouTube 草稿。视频单次上限 100 MiB。最终排期和正式发布在 Buffer 中完成。TikTok 使用手动导出。Direct drafts use the selected account. Check Drafts before retrying an uncertain upload. Authorizations stay in memory for at most one hour. [Buffer OAuth](https://developers.buffer.com/guides/authentication.html) · [Media](https://developers.buffer.com/guides/hosting-media.html) · [Drafts](https://developers.buffer.com/examples/create-draft-post.html)
-
-## 更多工具 · Optional tools
-
-| 模块 | 功能与条件 / What it needs |
+| 点平台看演示 | 安装后能帮你做什么 |
 | --- | --- |
-| Ollama · `--ai` | 启动 Ollama，下载 qwen2.5vl:3b。需要数 GB 存储。Model capability is checked before visual analysis. |
-| Docker · `--docker` | Windows Docker Desktop 使用 Linux 容器，含 PostgreSQL、应用和 n8n。先核对 Docker 许可及 WSL 要求。After local n8n owner setup, import eight inactive workflows once from the launcher or use `python start.py workflows`. |
-| Discord | 可选开发者模块，须自行建立 Bot 并配置服务器权限。Confirmed FAQ, feedback intake and admin controls. It does not start automatically. |
-| 更多渠道 / Other networks | 可生成其他来源的 UTM 链接。A generated link does not authorize posting to that network. |
+| [YouTube Shorts](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts/youtube_shorts) · [X（Twitter）](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts/x) | [连接 Buffer](references/connections.md) 后，一键把视频和文案存成草稿。在 Buffer 里点发布或定时发送。 |
+| [TikTok](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts/tiktok) | 做好竖屏视频、英文文案和链接。你到 TikTok 上传。 |
+| [Facebook](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts/facebook) · [Instagram](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts/instagram) · [Reddit](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts/reddit) | 可复用导出的视频和文案，自己上传，暂不支持直发。 |
+| [Discord](https://xiaosirongyao.github.io/steam-game-marketing/#zh/posts/discord) | 可选机器人能回答常见问题、收集玩家反馈和 Bug。宣传帖由你发。 |
 
-<details><summary>更多界面 · Media library and tracking links</summary>
+**哪条视频带来了愿望单？** 每个平台用不同的 Steam 链接。发帖后[导入 Steamworks 报表](https://xiaosirongyao.github.io/steam-game-marketing/#zh/connect)，就能比较访问量、愿望单和购买数。
 
-![English media library with batch uploads](docs/screens/05-media-en.png)
+## 点图就能试，右上角可切换中文和英文
 
-![中文 UTM 链接生成器](docs/screens/06-tracking-zh.png)
+| [看成片和文案](https://xiaosirongyao.github.io/steam-game-marketing/#zh/workbench/1) | [看渠道效果](https://xiaosirongyao.github.io/steam-game-marketing/#en/analytics) |
+| --- | --- |
+| [![中文看片页，横屏和竖屏预览](https://xiaosirongyao.github.io/steam-game-marketing/screens/02-review-zh.png)](https://xiaosirongyao.github.io/steam-game-marketing/#zh/workbench/1) | [![English analytics and wishlist trends](https://xiaosirongyao.github.io/steam-game-marketing/screens/03-analytics-en.png)](https://xiaosirongyao.github.io/steam-game-marketing/#en/analytics) |
 
-</details>
+[打开数据看板原图](https://xiaosirongyao.github.io/steam-game-marketing/screens/03-analytics-en.png) · 预演用的是示例游戏，按钮可以点，不用登录，不会读取你的文件或发帖。[下载离线演示](https://github.com/xiaosirongyao/steam-game-marketing/raw/refs/heads/main/demo.html)也能双击体验。
 
-## 维护和验证 · Maintenance
+## 用自己的游戏试试
 
-- 请只分享干净的发布包。工作区中的 `.env`、数据库、素材和导出文件属于你自己。默认回环地址仅供本机使用。停止服务后再备份配置和 data。Docker 还需备份数据卷。Keep the workspace private. Back up local data before changing versions. Reopening an existing AppID preserves files and does not upgrade the existing code.
-- [分步安装、连接和故障处理](references/connections.md) · [Agent editing API](references/editorial.md) · [统计与归因](references/metrics.md)
-- 从源码构建时，使用 Python 3.12 和 Windows .NET Framework C# 编译器。安装 Jinja2 后执行 `python tools/demo.py` 与 `python tools/build.py`。To run tests, use a clean virtual environment in `assets/studio`, install `requirements-bot.txt` plus FFmpeg, and run `python -m pytest`. A live vision check is opt-in. Account tests use simulated responses.
-- 这是独立工具，与 Valve、Buffer、OpenAI 和 Anthropic 没有官方从属关系。An independent project. Check the terms and media rights for your own accounts before sharing.
+- **Windows 10 / 11**　[下载安装器](https://xiaosirongyao.github.io/steam-game-marketing/downloads/Launchroom-Setup.exe)，双击，填游戏名和 Steam 链接，按提示装好工具。以后点桌面图标就能打开。安装器尚未签名，可[核对校验值](dist/SHA256SUMS.txt)。
+- **Codex / Claude Code**　[下载 Skill](https://xiaosirongyao.github.io/steam-game-marketing/downloads/steam-game-marketing.zip) 解压，让它读 `SKILL.md`。也可以直接复制[完整搭建指令](references/build-brief.md)。
+
+默认按游戏资料套用英文模板。想让它看懂画面再写文案，可以选装 Ollama 视觉模型。[完整图文教程 / English guide](GUIDE.md) · [GitHub 备用下载](dist/)
+
+## 联系作者
+
+[点这里复制微信号和备注模板](https://xiaosirongyao.github.io/steam-game-marketing/#zh/contact)
+
+微信 **`sipeng8899`**　·　QQ 邮箱 **[393869632@qq.com](mailto:393869632@qq.com?subject=GitHub%20steam-game-marketing%20%2B%20%E4%BD%A0%E7%9A%84%E9%9C%80%E6%B1%82)**
+
+加微信请写在验证消息里，发邮件请写在标题里。按 **GitHub 项目名 + 具体需求** 填写，例如 `GitHub steam-game-marketing + 想接入 Facebook`。
