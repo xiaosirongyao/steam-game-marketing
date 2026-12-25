@@ -1,0 +1,4 @@
+interface:
+  display_name: "Launchroom · Steam 海外营销助手"
+  short_description: "为独立游戏搭建双语本地工作台，剪辑横竖短片、导出文案并分析 Steam 报表"
+  default_prompt: "用 $steam-game-marketing 根据我的 Steam 商店链接搭建本机工作台，生成一组待审短片并演示如何导入 UTM 数据。"

@@ -1,0 +1,106 @@
+{
+  "id": "vision-content-pipeline-001",
+  "name": "Steam Agent · Vision Content Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c2000000-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/scan",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 1800000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "c2000000-0000-4000-8000-000000000002",
+      "name": "Scan → Keyframes → Vision → Copy → Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        320
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "http://app:8088/api/packs?status=pending_review&limit=20",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "c2000000-0000-4000-8000-000000000003",
+      "name": "Pending Review Packages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        320
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Scan → Keyframes → Vision → Copy → Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan → Keyframes → Vision → Copy → Video": {
+      "main": [
+        [
+          {
+            "node": "Pending Review Packages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "Requires Ollama vision model qwen2.5vl:3b. Processing 2 frames can take minutes; timeout is 30min. All outputs remain pending_review until human approval."
+  },
+  "tags": []
+}

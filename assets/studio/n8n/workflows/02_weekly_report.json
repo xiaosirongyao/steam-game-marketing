@@ -1,0 +1,104 @@
+{
+  "name": "Steam Agent · Weekly Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "id": "d4444444-4444-4444-8444-444444444444",
+      "name": "每周一 09:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/reports/weekly",
+        "sendHeaders": false,
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "e5555555-5555-4555-8555-555555555555",
+      "name": "生成上周报告与策略",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "manual-02_weekly_report.json",
+      "name": "Manual Trigger (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        480
+      ]
+    }
+  ],
+  "connections": {
+    "每周一 09:30": {
+      "main": [
+        [
+          {
+            "node": "生成上周报告与策略",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger (test)": {
+      "main": [
+        [
+          {
+            "node": "生成上周报告与策略",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "POST /api/reports/weekly 使用上周一作为 week_start 自动生成报告。默认 inactive。"
+  },
+  "tags": [],
+  "id": "weekly-report-001"
+}

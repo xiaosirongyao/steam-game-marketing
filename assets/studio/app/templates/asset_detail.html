@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<a href="/assets">← {{T('素材库','Media library')}}</a><h1>{{asset.filename}}</h1><div class="panel stack spaced">{{label(asset.status)}}{% if asset.error %}<p class="warn">{{asset.error}}</p>{% endif %}
+{% if analysis %}<p>{{analysis.summary}}</p>{% endif %}{% if asset.kind=='video' %}<form method="post" action="/workbench/process" data-busy>{{token()}}<input type="hidden" name="asset_id" value="{{asset.id}}"><input type="hidden" name="regenerate" value="true"><button>{{T('重新剪辑','Rebuild cuts')}}</button></form>{% endif %}
+{% for p in packs %}<a href="/workbench/{{p.id}}">{{p.title}} #{{p.id}} →</a>{% endfor %}</div>
+<div class="panel"><h2>{{T('生成的文件','Output files')}}</h2>{% for a in artifacts %}<div class="item"><span>{{a.kind}} · {{a.platform}} · {{a.path.split('/')[-1]}}</span><a href="{{a.path|media_url}}" download>{{T('下载','Download')}}</a></div>{% endfor %}</div>{% endblock %}

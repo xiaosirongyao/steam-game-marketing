@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{T('游戏海外营销助手','Steam Marketing Studio')}} · {{settings.game_name}}</title>
+<link rel="stylesheet" href="/static/app.css"><script defer src="/static/ui.js"></script></head>
+<body>
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{csrf}}">{% endmacro %}
+{% macro icon(n) %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ [
+'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+'M3 6h7l2 2h9v12H3z M3 10h18',
+'M4 20V11 M10 20V5 M16 20v-8 M22 20V2',
+'M9 15l6-6 M7 12l-2 2a4 4 0 0 0 5 6l3-3 M17 12l2-2a4 4 0 0 0-5-6l-3 3',
+'M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h3',
+'M4 5h16v12H9l-5 4z M8 10h8',
+'M8 3v5 M16 3v5 M5 8h14v2a7 7 0 0 1-7 7v5 M12 17a7 7 0 0 1-7-7',
+'M3 6h18 M3 17h18 M9 3v6 M15 14v6',
+'M12 16V3 M6 9l6-6 6 6 M4 15v5h16v-5'
+][n]}}"/></svg>{% endmacro %}
+{% macro note(m) %}<p class="muted">{{m}}</p>{% endmacro %}
+{% macro label(st) %}<span class="badge">{{ {'pending_review':T('待看片','In review'),'pending_approval':T('待确认','Pending'),'published':T('已处理','Processed'),'analyzed':T('已处理','Processed'),'exported':T('已导出','Exported'),'failed':T('失败','Failed'),'new':T('新增','New'),'approved':T('已确认','Approved'),'rejected':T('已退回','Rejected')}.get(st,st) }}</span>{% endmacro %}
+{% set nav=[('/',T('运营总览','Workspace')),('/assets',T('素材库','Media library')),('/analytics',T('营销分析','Analytics')),('/tracking',T('追踪链接','Tracking links')),('/posts',T('发布任务','Publishing')),('/feedback',T('社区反馈','Feedback')),('/connect',T('连接平台','Connections')),('/settings',T('设置','Settings'))] %}
+{% set path=request.url.path %}
+<aside>
+<div class="brand"><b>◩</b>Launchroom</div>
+<div class="game"><small>STEAM · {{settings.steam_app_id}}</small><strong>{{settings.game_name}}</strong></div>
+<nav>{% for url,name in nav %}{% if loop.index0 in [0,2,6] %}<small>{{[T('创作','CREATE'),T('运营','MEASURE'),T('配置','SETUP')][{0:0,2:1,6:2}[loop.index0]]}}</small>{% endif %}
+<a href="{{url}}" class="{{'on' if path==url or (path.startswith('/workbench/') and loop.first) or (path.startswith('/assets/') and loop.index==2)}}">{{icon(loop.index0)}}{{name}}</a>{% endfor %}</nav>
+<div class="aside-end"><i></i> {{T('互动演示','Interactive demo') if settings.showcase else T('本机工作台','Local workspace')}}</div>
+</aside>
+<div class="page">
+<header><div>{{T('游戏海外营销助手','Steam Marketing Studio')}} <span> / </span> {{settings.game_name}}</div>
+<div class="row">{% if settings.showcase %}<span class="demo">{{T('演示数据','Demo data')}}</span>{% else %}<span class="badge">{{T('本地导出','Local export') if not settings.mock_mode else T('模拟模式','Simulation')}}</span>{% endif %}
+<div class="langs"><button data-language="zh" class="{{'sel' if lang=='zh'}}">中文</button><button data-language="en" class="{{'sel' if lang=='en'}}">English</button></div>
+{% if not settings.showcase %}<form action="/logout" method="post">{{token()}}<button class="bare">{{T('退出','Sign out')}}</button></form>{% endif %}</div></header>
+<main>
+{% if msg %}<div class="notice">{{ msg if lang=='zh' else english_notice(msg) }}</div>{% endif %}
+{% if err %}<div class="notice warn">{{err if lang=='zh' else err.split(" / ")[-1] if " / " in err else "Could not finish. Check the file, model and settings."}} <details><summary>{{T('详情','Details')}}</summary>{{err}}</details></div>{% endif %}
+{% if paused %}<p class="notice warn">{{T('系统已暂停','Publishing paused')}}</p>{% endif %}
+{% block content %}{% endblock %}
+</main>
+</div>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,98 @@
+{
+  "name": "Steam Agent · Publish Due (safe)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "f6666666-6666-4666-8666-666666666666",
+      "name": "每 15 分钟",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/publish/due",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "a7777777-7777-4777-8777-777777777777",
+      "name": "执行到期且已批准的发布",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "manual-03_publish_due.json",
+      "name": "Manual Trigger (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        480
+      ]
+    }
+  ],
+  "connections": {
+    "每 15 分钟": {
+      "main": [
+        [
+          {
+            "node": "执行到期且已批准的发布",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger (test)": {
+      "main": [
+        [
+          {
+            "node": "执行到期且已批准的发布",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "仅发布 status=approved/scheduled 且到期的任务；系统暂停时立即拒绝。默认 inactive。"
+  },
+  "tags": [],
+  "id": "publish-due-001"
+}

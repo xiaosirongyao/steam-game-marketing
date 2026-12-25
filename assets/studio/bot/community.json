@@ -1,0 +1,16 @@
+{
+  "version": "1",
+  "faq": [
+    {
+      "id": "wishlist",
+      "question": "How to wishlist?",
+      "aliases": [
+        "wishlist",
+        "愿望单"
+      ],
+      "answer": "Wishlist on Steam using the Add to your wishlist button on the store page.",
+      "confirmed": true
+    }
+  ],
+  "roadmap": []
+}

@@ -1,0 +1,140 @@
+{
+  "name": "Steam Agent · Daily Scan & Generate",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "a1111111-1111-4111-8111-111111111111",
+      "name": "每天 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/scan",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 300000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "b2222222-2222-4222-8222-222222222222",
+      "name": "扫描素材并生成内容",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/publish/due",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "c3333333-3333-4333-8333-333333333333",
+      "name": "发布到期任务（需已审批）",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "manual-01_daily_scan_generate.json",
+      "name": "Manual Trigger (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        480
+      ]
+    }
+  ],
+  "connections": {
+    "每天 09:00": {
+      "main": [
+        [
+          {
+            "node": "扫描素材并生成内容",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "扫描素材并生成内容": {
+      "main": [
+        [
+          {
+            "node": "发布到期任务（需已审批）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger (test)": {
+      "main": [
+        [
+          {
+            "node": "扫描素材并生成内容",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "导入后配置环境变量 Launchroom API（与 .env 的 API_KEY 相同）。默认 inactive，确认安全后再启用。"
+  },
+  "tags": [],
+  "id": "daily-scan-generate-001"
+}

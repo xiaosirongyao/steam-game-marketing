@@ -1,0 +1,180 @@
+{
+  "id": "daily-tracking-pipeline-001",
+  "name": "Steam Agent · Daily Tracking Import & Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      },
+      "id": "f5000000-0000-4000-8000-000000000001",
+      "name": "Daily 09:15",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/steam/import-directory",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "f5000000-0000-4000-8000-000000000002",
+      "name": "Import Steam CSV Directory",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        220
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/social/import-directory",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "f5000000-0000-4000-8000-000000000003",
+      "name": "Import Social CSV Directory",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        380
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8088/api/reports/daily",
+        "sendHeaders": false,
+        "headerParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "f5000000-0000-4000-8000-000000000004",
+      "name": "Generate Daily Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LaunchroomLocal1",
+          "name": "Launchroom local API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "manual-08_daily_tracking_pipeline.json",
+      "name": "Manual Trigger (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        480
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 09:15": {
+      "main": [
+        [
+          {
+            "node": "Import Steam CSV Directory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Import Steam CSV Directory": {
+      "main": [
+        [
+          {
+            "node": "Import Social CSV Directory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Import Social CSV Directory": {
+      "main": [
+        [
+          {
+            "node": "Generate Daily Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger (test)": {
+      "main": [
+        [
+          {
+            "node": "Import Steam CSV Directory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "Drop Steamworks UTM CSV and social metrics CSV into data/steam_csv and data/social_csv; n8n imports both idempotently and writes a daily report. Default inactive."
+  },
+  "tags": []
+}

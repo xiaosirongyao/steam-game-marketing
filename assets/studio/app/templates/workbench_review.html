@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="heading"><div><a href="/">← {{T('运营总览','Workspace')}}</a><h1>{{T('看片','Review')}} · {{pack.title}}</h1>{{note(T('核对画面、音轨授权、文案和链接后再导出。','Review the footage, audio rights, copy and links before exporting.'))}}</div>{{label(pack.status)}}</div>
+<section class="panel preview">
+{% for name,path in cuts.items()|sort %}{% set vert=name=='竖版' %}<div><div class="between"><strong>{{T('竖版成片','Portrait') if vert else T('横版成片','Landscape')}} · {{'9:16' if vert else '16:9'}}</strong><a href="{{path|media_url}}" download>{{T('下载','Save')}} ↓</a></div>
+{% if settings.showcase %}<div class="still {{'vertical' if vert}}" style="background-image:url({{pack.demo_thumb}})"></div>{% else %}<video controls preload="metadata" class="{{'vertical' if vert}}" src="{{path|media_url}}"></video>{% endif %}</div>
+{% else %}{{note(T('暂无视频成片，可查看下方文案和素材详情。','No video cut. Inspect the copy and source below.'))}}{% endfor %}</section>
+<div class="panel stack"><div class="between"><h2>{{T('渠道文案','Channel copy')}}</h2><a href="/assets/{{pack.asset.id}}">{{T('封面与字幕','Covers & subtitles')}} →</a></div>
+{% if pack.ai_provider=='local' %}{{note(T('本地模式使用游戏资料模板。没有调用视觉模型，字幕来自文案。','Profile-based template. No vision model ran. Captions use the copy.'))}}{% endif %}
+{% if request.query_params.get('draft') %}<div class="notice">{{T('已存入 Buffer 草稿箱，尚未发布。','Saved to Buffer drafts. Not published.') if request.query_params.get('draft')=='ok' else T('请求已阻止或结果不明。请先检查 Buffer 草稿箱，避免重复提交。','Blocked or uncertain. Check Buffer drafts before retrying.')}}</div>{% endif %}
+{% for r in rows %}{% set p=r.post %}<details {{'open' if loop.first}}><summary>{{labels[p.platform]}} · {{T('模拟完成','Simulated') if r.mode=='mock' and p.status=='published' else T('本地导出','Export') if r.mode=='export' else r.mode}}</summary><div class="stack"><p class="copy">{{p.variant_text}}</p><small>UTM</small><code>{{p.tracking_url}}</code>
+{% if p.platform=='tiktok' %}{{note(T('请到 TikTok 官方页面上传并核对自有品牌披露。','Upload on TikTok and review self-promotion disclosure.'))}}{% endif %}
+{% set targets=channels|selectattr('platform','equalto',p.platform)|list %}
+{% if targets and p.platform in ['x','youtube_shorts'] and not blocker and not paused and p.video_path %}
+<form action="/connect/draft/{{p.id}}" method="post" class="row" data-busy>{{token()}}<input name="revision" value="{{revision}}" type="hidden"><select name="channel">{% for c in targets %}<option value="{{c.id}}">{{c.label}} / {{c.name}}</option>{% endfor %}</select><label class="row"><input type="checkbox" name="confirm" value="yes" required>{{T('确认将该视频与文案上传到此账号','Send this video and text to this account')}}</label><button>{{T('存为 Buffer 草稿','Save Buffer draft')}} (≤100 MiB)</button></form>{% endif %}
+</div></details>{% endfor %}
+{% if blocker %}{{note(blocker if lang=='zh' else 'Review required. Rebuild the clip from verified media and copy.')}}{% elif not paused and rows|selectattr('eligible')|list %}
+<form action="/workbench/{{pack.id}}/release" method="post" class="row" data-busy>{{token()}}<input type="hidden" name="revision" value="{{revision}}">
+<button class="primary">{{T('同意并发布','Simulate release') if settings.mock_mode else T('确认并导出到本机','Confirm local export')}}</button>
+{{note(T('只会记录模拟结果','Simulation only') if settings.mock_mode else T('保存到 data/outputs/drafts，不会公开发帖。','Saved in data/outputs/drafts. No public post.'))}}</form>{% endif %}
+</div>{% endblock %}

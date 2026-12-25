@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>{{T('运营总览','Overview')}}</h1><div class="panel spaced">{% for p in recent_packs %}<a class="item" href="/workbench/{{p.id}}">{{p.title}}{{label(p.status)}}</a>{% endfor %}<a href="/analytics">{{T('营销分析','Analytics')}} →</a></div>{% endblock %}

@@ -1,0 +1,117 @@
+{
+  "id": "infra-smoke-test-001",
+  "name": "Infra Smoke Test · Manual → Generate → PostgreSQL",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1000000-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date().toISOString();\nreturn [{ json: {\n  event_type: 'n8n_smoke_test',\n  payload: {\n    message: 'manual trigger -> code -> postgres',\n    generated_at: now,\n    random: Math.random(),\n    source: 'n8n-infra-smoke-test',\n    workflow_id: 'infra-smoke-test-001'\n  }\n} }];"
+      },
+      "id": "b1000000-0000-4000-8000-000000000002",
+      "name": "Generate Test Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE IF NOT EXISTS agent_test_events (\n  id BIGSERIAL PRIMARY KEY,\n  event_type VARCHAR(80) NOT NULL,\n  payload JSONB NOT NULL,\n  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);",
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000003",
+      "name": "Ensure Test Table",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.4,
+      "position": [
+        700,
+        320
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "steam-agent-pg",
+          "name": "Steam Agent Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO agent_test_events (event_type, payload) VALUES ($1, $2::jsonb) RETURNING id, event_type, created_at;",
+        "options": {
+          "queryReplacement": "={{ $('Generate Test Data').item.json.event_type }}, {{ JSON.stringify($('Generate Test Data').item.json.payload) }}"
+        }
+      },
+      "id": "b1000000-0000-4000-8000-000000000004",
+      "name": "Insert Test Event",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.4,
+      "position": [
+        940,
+        320
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "steam-agent-pg",
+          "name": "Steam Agent Postgres"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate Test Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Test Data": {
+      "main": [
+        [
+          {
+            "node": "Ensure Test Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Test Table": {
+      "main": [
+        [
+          {
+            "node": "Insert Test Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "Acceptance workflow: manual trigger -> code generation -> PostgreSQL insert into agent_test_events."
+  },
+  "tags": []
+}

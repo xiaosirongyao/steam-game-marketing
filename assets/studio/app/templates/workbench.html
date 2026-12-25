@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="heading"><div><h1>{{T('运营总览','Workspace')}}</h1>{{note(T('从一段游戏录像，制作三个渠道的宣传内容。','Turn a gameplay clip into three channel-ready drafts.'))}}</div><a href="/connect" class="btn">{{icon(6)}} {{T('连接平台','Connect accounts')}}</a></div>
+<div class="grid">
+<form class="panel stack" action="/workbench/process" method="post" enctype="multipart/form-data" data-busy>
+{{token()}}<div class="between"><h2>{{T('上传视频','Upload gameplay')}}</h2><span class="badge">{{'Ollama' if mode=='ollama' else T('本地剪辑','Local editing') if mode=='local' else mode}}</span></div>
+<label class="drop" id="drop">{{icon(8)}}<strong id="filename">{{T('将游戏录像拖到这里','Drop your footage here')}}</strong><span class="muted">MP4 · MOV · MKV · WEBM · AVI · M4V &nbsp; / &nbsp; 2 GB</span>
+<input id="movie" name="video" type="file" accept=".mp4,.mov,.mkv,.webm,.avi,.m4v" hidden><span class="primary btn">{{T('选择视频','Choose video')}}</span></label>
+<div class="row"><select name="asset_id" aria-label="Video" class="stretch"><option value="">{{T('或选择已入库视频','Or select an existing clip')}}</option>{% for a in sources %}<option value="{{a.id}}">{{a.filename}}</option>{% endfor %}</select><button class="primary">{{T('上传并处理','Create cuts')}} →</button></div></form>
+<section class="panel feature"><div class="kicker">16:9 &nbsp; + &nbsp; 9:16</div><h2>{{T('这一条，会得到什么？','What you’ll get')}}</h2>
+{% for a,b in [(T('自动选段','Automatic cuts'),T('分析镜头变化、画面运动与音量','Scene changes, movement and audio')),(T('横版与竖版成片','Two video formats'),T('横屏 720p 和竖屏 1080p','720p landscape and 1080p portrait')),(T('英文文案与追踪链接','Copy and tracking links'),'X · YouTube Shorts · TikTok')] %}
+<div class="step"><b>0{{loop.index}}</b><div><strong>{{a}}</strong><p class="muted">{{b}}</p></div></div>{% endfor %}</section></div>
+<section class="panel"><div class="between"><h2>{{T('近期内容','Recent projects')}}</h2><a href="/assets">{{T('全部素材','All media')}} →</a></div>
+{% for pack in packs if not (pack.platform_variants or {}).get('_review', {}).get('replaced_by') %}
+<div class="item">{% if pack.asset.kind!='text' %}<img class="thumb" src="{{pack.demo_thumb or '/media/videos/pack_'~pack.id~'/thumb.jpg'}}" alt="{{pack.asset.kind}}">{% endif %}<div><h3>{{pack.title}}</h3><small>#{{'%03d'|format(pack.id)}} · {{pack.asset.filename}} · {{pack.created_at.strftime('%Y-%m-%d')}}</small></div>{{label(pack.status)}}<a class="btn" href="/workbench/{{pack.id}}">{{T('看片','Review')}} ↗</a></div>
+{% else %}<p class="muted">{{T('处理完的成片将出现在这里。也可以在素材库上传图片和开发日志。','Your first cut will appear here. Use Media library for screenshots and devlogs.')}}</p>{% endfor %}</section>
+{% endblock %}
