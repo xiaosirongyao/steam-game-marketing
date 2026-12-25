@@ -1,5 +1,13 @@
 # 安装和连接指南 · Setup and connection steps
 
+**[中文分步视频，点哪一步就看哪一步](https://xiaosirongyao.github.io/steam-game-marketing/start/)**
+
+- [安装与打开](https://xiaosirongyao.github.io/steam-game-marketing/start/#install) → [第一次出片](https://xiaosirongyao.github.io/steam-game-marketing/start/#clip) → [B 站等平台手动投稿](https://xiaosirongyao.github.io/steam-game-marketing/start/#manual)
+- [把社交账号连到 Buffer](https://xiaosirongyao.github.io/steam-game-marketing/start/#buffer) → [配置回调地址、Client ID 和存草稿](https://xiaosirongyao.github.io/steam-game-marketing/start/#api)
+- [查看 Steam 愿望单](https://xiaosirongyao.github.io/steam-game-marketing/start/#steam) · [安装 Docker](https://xiaosirongyao.github.io/steam-game-marketing/start/#docker) · [导入 n8n 任务](https://xiaosirongyao.github.io/steam-game-marketing/start/#n8n) · [本机 AI](https://xiaosirongyao.github.io/steam-game-marketing/start/#ai) · [Discord](https://xiaosirongyao.github.io/steam-game-marketing/start/#discord)
+
+只想剪片和自己发帖，第一行就够了。Buffer 是一个存草稿、定时发帖的网站。把频道连到 Buffer 以后，工作台还需要单独授权才能把视频送过去。
+
 ## 本机环境 / Prerequisites
 
 Use Python 3.12 and a short writable workspace path. Windows users can launch the packaged installer or use WinGet after reviewing each selected package. Check versions and reopen the terminal if necessary. The installer also links to the official sites.
@@ -38,7 +46,7 @@ Use the same browser for login and callback. Connect channels inside Buffer, the
 ## Docker、n8n 与可选社区功能
 
 1. 选用 Docker 方式，打开连接页底部的本机 n8n 链接，在该页面创建自己的本地管理员。该登录只属于自托管的 n8n。
-2. 返回完成页点「导入工作流」或在该独立工作区执行 `python start.py workflows`。命令将新工作区的内部凭据和 8 个停用的工作流导入同一 Compose 项目的 n8n。无需在聊天内填写数据库或 API 密钥。刷新后先运行 04 检查数据库，再按需选 01 扫描、02 周报、05 视觉处理、08 数据导入。03 和 06 是发布队列相关模板，默认只能本地处理。07 为社区摘要。避免同时启用重复任务，检查 Asia/Shanghai 时区后再发布所需工作流。已导入时不重复覆盖。
+2. 返回完成页点「导入工作流」或在该独立工作区执行 `python start.py workflows`。命令将新工作区的内部凭据和 8 个停用的工作流导入同一 Compose 项目的 n8n。无需在聊天内填写数据库或 API 密钥。刷新后先运行 Infra Smoke Test 检查数据库，再按需试跑 Daily Scan、Weekly Report、Vision Content Pipeline、Daily Tracking。03 和 06 是发布队列相关模板，默认只能本地处理。07 为社区摘要。避免同时启用重复任务，检查 Asia/Shanghai 时区后再发布所需工作流。已导入时不重复覆盖。
 3. Discord 仅提供可选开发者模块。先在 [Discord Developer Portal](https://discord.com/developers/applications) 配置自己的 Bot 和服务器授权。在单独的本地 Python 虚拟环境安装 requirements-bot.txt，通过本机受保护的环境变量注入 DISCORD_BOT_TOKEN、DISCORD_GUILD_ID、DISCORD_ADMIN_USER_IDS，更新 bot/community.json 的确认事实后从工作区执行 `python -m bot.discord_bot`。令牌不进入聊天或网页工作台。未选择此模块时不会运行 Bot。
 
 Use Docker only on a machine you control. Initialize the local n8n owner in its own web UI, import once from the launcher, then manually check each workflow before activation. The Discord developer module requires its own application and permissions. [n8n CLI](https://docs.n8n.io/hosting/cli-commands/)

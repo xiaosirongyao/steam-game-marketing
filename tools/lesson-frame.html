@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;width:1440px;height:810px;background:radial-gradient(closest-side at 31% 105%,#3c3371,transparent),#17192e;color:#f9faff;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;overflow:hidden}
+header{margin:0 50px;height:100px;display:flex;align-items:center;gap:17px;border-bottom:1px solid #ffffff28}
+strong{font:700 29px "Segoe UI",sans-serif}header b{color:#bfb9ff;margin-left:18px;font-size:24px}header span{font-size:23px;margin-left:auto;color:#cbd0df}
+.logo{display:grid;place-items:center;background:#8169ff;height:42px;width:42px;border-radius:12px;font-size:30px}
+article{position:absolute;left:50px;top:120px;width:461px;height:570px;display:flex;justify-content:center;flex-direction:column}
+#step{font:700 23px "Segoe UI";color:#5ee9b9;letter-spacing:2px}h1{font-size:43px;line-height:1.35;margin:21px 0 24px}#body{font-size:26px;line-height:1.64;overflow-wrap:anywhere;color:#dae0f7;white-space:pre-wrap}
+aside{position:absolute;top:136px;left:552px;width:838px;height:554px;background:#f5f6fc;border-radius:22px;overflow:hidden;box-shadow:0 22px 34px #08091d44;display:grid;place-items:center}
+#diagram{width:744px;color:#202439;font-size:27px}
+#diagram div{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #e1e3f0;margin:17px 0;border-radius:16px;padding:21px;font-weight:600}
+#diagram div.focus{border-color:#6247d4;color:#4934bd;background:#efedff}
+#diagram div b{font-size:19px;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ebeefa;color:#5043aa}
+#diagram h2{font-size:31px;margin:0 0 30px}
+#snap{display:block;position:absolute}
+#ring{position:absolute;box-shadow:0 0 0 4px #ff5939,0 0 0 8px #ff613525;border-radius:10px}
+#cursor{position:absolute;width:54px;height:62px;filter:drop-shadow(0 3px 5px #25133376)}
+#pulse{border:5px solid #ff5939;border-radius:50%;position:absolute}
+footer{position:absolute;left:50px;bottom:43px;width:1340px;display:flex;gap:18px;align-items:center}
+#tracks{display:flex;gap:7px;flex:1}#tracks i{height:7px;border-radius:8px;flex:1;background:#4a4c65}#tracks .past{background:#9f8bff}#tracks .current{background:#64e3bc}#label{font-size:20px;color:#ced3eb}
+</style>
+<header><div class="logo">◩</div><strong>Launchroom</strong><b></b><span>中文新手教程</span></header>
+<article><div id="step"></div><h1></h1><div id="body"></div></article>
+<aside><div id="diagram"></div><img id="snap" hidden><div id="ring"></div><div id="pulse"></div>
+<svg id="cursor" viewBox="0 0 54 62"><path d="M5 5 L46 30 L28 34 L38 52 L27 58 L17 39 L6 52 Z" fill="#ff5336" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></aside>
+<footer><div id="tracks"></div><span id="label"></span></footer>
+<script>
+const $=x=>document.querySelector(x),px=n=>n+'px',n2=x=>String(x).padStart(2,'0');
+let target;
+window.show=async({lesson,which,num,shot})=>{
+ let [title,body,view]=lesson.steps[which];
+ $('header b').textContent=n2(num)+'   /   '+lesson.title;
+ $('#step').textContent='STEP  '+n2(which+1)+'  /  '+n2(lesson.steps.length);
+ $('h1').textContent=title;$('#body').textContent=body;
+ $('#body').style.fontSize='26px';$('h1').style.fontSize='43px';
+ let total=()=>$('#step').offsetHeight+$('h1').offsetHeight+$('#body').offsetHeight+48;
+ for(let f=26;f>20&&total()>555;f--)$('#body').style.fontSize=px(f-1);
+ if(total()>568)throw Error('Caption too long: '+title);
+ $('#tracks').innerHTML=lesson.steps.map((_,i)=>'<i class="'+(i===which?'current':i<which?'past':'')+'"></i>').join('');
+ $('#label').textContent=shot?shot.label:'操作示意 · 以实际页面为准';
+ const pic=$('#snap'),diagram=$('#diagram');
+ pic.style.display=shot?'block':'none';diagram.style.display=shot?'none':'block';
+ let rect;
+ if(shot){
+  pic.src=shot.data;await pic.decode();
+  const scale=Math.min(802/pic.naturalWidth,522/pic.naturalHeight,1.65),x=(838-pic.naturalWidth*scale)/2,y=(554-pic.naturalHeight*scale)/2;
+  Object.assign(pic.style,{left:px(x),top:px(y),width:px(pic.naturalWidth*scale)});
+  const [u,v,w,h]=shot.focus;
+  rect=[x+u*scale,y+v*scale,w*scale,h*scale];
+ }else{
+  const [head,...rows]=view.split('|');
+  diagram.innerHTML='<h2>'+head+'</h2>'+rows.map((r,i)=>'<div class="'+(r[0]==='*'?'focus':'')+'"><b>'+n2(i+1)+'</b>'+r.replace(/^\*/,'')+'</div>').join('');
+  const r=$('.focus').getBoundingClientRect(),a=$('aside').getBoundingClientRect();
+  rect=[r.x-a.x,r.y-a.y,r.width,r.height]
+ }
+ const [x,y,w,h]=rect;
+ Object.assign($('#ring').style,{left:px(x-3),top:px(y-3),width:px(w+6),height:px(h+6)});
+ target=[Math.min(x+w*.88,772),Math.min(y+h*.77,494)];
+};
+window.frame=i=>{
+ let [x,y]=target, a=Math.max(0,1-i/5)**2;
+ const dx=x>510?-120:124,dy=y>330?-94:84;
+ Object.assign($('#cursor').style,{left:px(x-5+dx*a),top:px(y-5+dy*a),transform:'scale('+(i===5?.8:1)+')',transformOrigin:'top left'});
+ let r=(i-5)*12+9;
+ Object.assign($('#pulse').style,{left:px(x-r),top:px(y-r),height:px(r*2),width:px(r*2),opacity:i>=5&&i<9?1-(i-5)*.27:0});
+ $('#ring').style.opacity=i<4?'.1':'1'
+};
+</script></html>

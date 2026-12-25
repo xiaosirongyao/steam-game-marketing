@@ -15,9 +15,7 @@ def source():
 def write_files(z,files,base):
     for f in files:
         text=f.read_text(encoding='utf-8')
-        # Only the public contact address in the demonstration is intentional.
-        checked=text.replace('393869632@qq.com','[contact]') if f==root/'demo.html' else text
-        if re.search(r'(?i)Users[/\\][^/\\\s]+[/\\]Desktop|private[-_]outreach|@gmail\.com|@qq\.com|sk-[A-Za-z0-9_-]{24}|ghp_[a-zA-Z0-9]{24}|-----BEGIN .*PRIVATE KEY',checked):raise RuntimeError(f.name)
+        if re.search(r'(?i)Users[/\\][^/\\\s]+[/\\]Desktop|private[-_]outreach|@gmail\.com|@qq\.com|sk-[A-Za-z0-9_-]{24}|ghp_[a-zA-Z0-9]{24}|-----BEGIN .*PRIVATE KEY',text):raise RuntimeError(f.name)
         z.writestr(f.relative_to(base).as_posix(),text.encode('utf8'))
 def icon(file):
     n=64

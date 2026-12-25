@@ -25,6 +25,7 @@
 <div class="game"><small>STEAM · {{settings.steam_app_id}}</small><strong>{{settings.game_name}}</strong></div>
 <nav>{% for url,name in nav %}{% if loop.index0 in [0,2,6] %}<small>{{[T('创作','CREATE'),T('运营','MEASURE'),T('配置','SETUP')][{0:0,2:1,6:2}[loop.index0]]}}</small>{% endif %}
 <a href="{{url}}" class="{{'on' if path==url or (path.startswith('/workbench/') and loop.first) or (path.startswith('/assets/') and loop.index==2)}}">{{icon(loop.index0)}}{{name}}</a>{% endfor %}</nav>
+<a class="learn" data-repo="guide" target="_blank" rel="noreferrer" href="https://xiaosirongyao.github.io/steam-game-marketing/start/">▶　{{T('新手视频教程','Video guide · 中文')}}</a>
 <div class="aside-end"><i></i> {{T('互动演示','Interactive demo') if settings.showcase else T('本机工作台','Local workspace')}}</div>
 </aside>
 <div class="page">

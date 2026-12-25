@@ -30,7 +30,7 @@ def vista(j):
     parts.append(f'<path fill="{ink}" d="M0 321L120 338 209 397 315 355 422 344 467 370 440 392 560 435 708 336 800 305V450H0Z"/><path fill="{ink}" d="M378 350l14-50h15l15 45-19-1-3-11-5 17Z"/><circle cx="400" cy="292" r="11" fill="{ink}"/><path fill="#fd6255" d="M409 301l-6 11-36 4-37-8-30 4 35-14 37 8Z"/><path d="M478 150l16 6 14-11 M509 134l9 4 10-8" fill="none" stroke="{ink}" stroke-width="3"/></svg>')
     return 'data:image/svg+xml;base64,'+base64.b64encode(''.join(parts).encode()).decode()
 art=[vista(i) for i in range(3)]
-settings=Obj(game_name='Ember Coast',steam_app_id='000000',showcase=True,game_store_url='https://store.steampowered.com/app/000000/',mock_mode=False,buffer_client_id='demo',n8n_port=0,game_tagline='Explore the islands before nightfall.',database_url='sqlite:',outputs_path='data/outputs')
+settings=Obj(game_name='Ember Coast',steam_app_id='000000',showcase=True,game_store_url='https://store.steampowered.com/app/000000/',mock_mode=False,buffer_client_id='',n8n_port=15678,game_tagline='Explore the islands before nightfall.',database_url='sqlite:',outputs_path='data/outputs')
 labels={'x':'X / Twitter','youtube_shorts':'YouTube Shorts','tiktok':'TikTok'}
 assets=[Obj(id=i+1,filename=n,kind='video',duration=duration,status='analyzed') for i,(n,duration) in enumerate([('sunset-crossing.mp4',92),('tidepool-run.mov',65),('cliffside-trail.mp4',128)])]
 packs=[Obj(id=i+1,title=n,asset=assets[i],status=['pending_review','pending_review','approved'][i],platform_variants={},ai_provider='ollama',demo_thumb='ART'+str(i)+'HERE',created_at=date(2026,9,21-i)) for i,n in enumerate(['The last ferry at sunset','Escape the rising tide','A trail through the cliffs'])]
@@ -43,7 +43,7 @@ hooks=[
     ('A scarf in the wind, a sunset over the islands. Where would you go next?', 'Catch the last light over a hundred islands.', 'Pick an island before the sun goes down. Which one?'),
 ]
 def posts_for(p):
-    return [Obj(id=i+1,title=p.title,pack_id=p.id,platform=k,status='pending_approval',tracking_url=settings.game_store_url+f'?utm_source={k}&utm_content=pack{p.id}_{k}',variant_text=phrase+' Explore Ember Coast on Steam. #IndieGame') for i,(k,phrase) in enumerate(zip(labels,hooks[p.id-1]))]
+    return [Obj(id=i+1,title=p.title,pack_id=p.id,platform=k,video_path="sample.mp4",status='pending_approval',tracking_url=settings.game_store_url+f'?utm_source={k}&utm_content=pack{p.id}_{k}',variant_text=phrase+' Explore Ember Coast on Steam. #IndieGame') for i,(k,phrase) in enumerate(zip(labels,hooks[p.id-1]))]
 examples={p.id:dict(title=p.title,thumb=int(p.demo_thumb[3]),posts={q.platform:[q.variant_text,q.tracking_url] for q in posts_for(p)}) for p in packs}
 def metrics(n):
     end=date(2026,9,21)
@@ -72,10 +72,10 @@ for lang in ['en','zh']:
     page('/','workbench',sources=assets[:3],packs=packs)
     page('/assets','assets',assets=assets)
     for p in packs:
-        page('/workbench/'+str(p.id),'workbench_review',pack=p,cuts={'横版':'v','竖版':'p'},labels=labels,rows=[dict(post=q,eligible=True,mode='export') for q in posts_for(p)])
+        page('/workbench/'+str(p.id),'workbench_review',pack=p,channels=[Obj(id=k,label='DEMO',platform=k,name='Ember Coast') for k in ['x','youtube_shorts']],cuts={'横版':'v','竖版':'p'},labels=labels,rows=[dict(post=q,eligible=True,mode='export') for q in posts_for(p)])
         page('/assets/'+str(p.id),'asset_detail',asset=p.asset,packs=[p],artifacts=[Obj(kind=k,path=f,platform=v) for k,f,v in [('cover','poster.jpg','16:9'),('cut','portrait.mp4','9:16'),('captions','captions.srt','EN')]])
     for days in [7,14,28,90]:page('/analytics?days='+str(days),'analytics',**metrics(days))
-    page('/connect','connect')
+    page('/connect','connect',callback='http://127.0.0.1:18760/connect/buffer/callback')
     page('/tracking','tracking',platform='x')
     page('/feedback','feedback',feedback=[Obj(category='Feedback',message='The tide sequence looks great. Is there a demo?',status='open')])
     page('/posts','posts',posts=sum([posts_for(p) for p in packs],[]))
@@ -83,7 +83,7 @@ for lang in ['en','zh']:
 html="""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Launchroom · Demo</title><style>"""+(APP/'static/app.css').read_text(encoding='utf8')+"""
 """+(ROOT/'tools/demo.css').read_text(encoding='utf8')+"""
 dialog{width:min(92%,510px);padding:27px;border:0;border-radius:18px;color:inherit}dialog::backdrop{background:#10122a80}dialog button{margin-top:18px}dialog p{margin-top:10px}.demo{cursor:pointer}.row input[type=button]{cursor:pointer}
-</style></head><body><div id="screen"></div><dialog id="contact"></dialog><dialog id="box"><h2></h2><p></p><button class="primary"></button></dialog><script>
+</style></head><body><div id="screen"></div><dialog id="install-help"></dialog><dialog id="box"><h2></h2><p></p><button class="primary"></button></dialog><script>
 const pages="""+json.dumps(pages,ensure_ascii=False)+''',art='''+json.dumps(art)+''',examples='''+json.dumps(examples,ensure_ascii=False)+''';
 '''+(ROOT/'tools/tour.js').read_text(encoding='utf8')+'\n'+(ROOT/'tools/demo.js').read_text(encoding='utf8')+'</script></body></html>'
 (ROOT/'demo.html').write_bytes(html.encode('utf8'))

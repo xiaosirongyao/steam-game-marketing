@@ -93,33 +93,14 @@ function mountTour(path){
   main.querySelector('.spaced').insertAdjacentHTML('afterbegin',`<h2>${T('其他示例 · 点标题看成片','Sample projects · Select a title to review')}</h2>`);
  }
 }
-function contactAuthor(){
- const dialog=document.getElementById('contact');
- const note='GitHub steam-game-marketing + '+T('你的具体需求','your request');
- const email='393869632@qq.com';
- dialog.innerHTML=`<div class="stack"><div class="between"><h2>${T('联系作者','Contact the author')}</h2><button class="bare" data-close aria-label="${T('关闭','Close')}">✕</button></div>
-  <div class="between"><strong>${T('微信','WeChat')} · <span>sipeng8899</span></strong><button data-copy="sipeng8899">${T('复制微信号','Copy ID')}</button></div>
-  <div>QQ ${T('邮箱','email')} · <a data-repo="true" href="mailto:${email}?subject=${encodeURIComponent(note)}">${email}</a></div>
-  <p class="muted">${T('加微信时写在验证消息里，发邮件时写在标题里。请把最后一段换成你的需求。','Include the project name and your request in the WeChat invitation or email subject.')}</p>
-  <code>${note}</code><button data-copy="${note}" class="primary">${T('复制备注模板','Copy template')}</button>
-  <p class="muted">${T('例如「GitHub steam-game-marketing + 想接入 Facebook」','Example · GitHub steam-game-marketing + Facebook integration')}</p>
- </div>`;
- dialog.querySelector('[data-close]').onclick=()=>dialog.close();
- dialog.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
-  try{await navigator.clipboard.writeText(button.dataset.copy);button.textContent=T('已复制 ✓','Copied ✓')}
-  catch{const r=document.createRange();r.selectNodeContents(dialog.querySelector(button.classList.contains('primary')?'code':'strong span'));const s=getSelection();s.removeAllRanges();s.addRange(r);button.textContent=T('已选中，请复制','Selected · copy manually')}
- });
- dialog.onclose=()=>{if(page()==='/contact')jump('/')};
- dialog.showModal()
-}
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-sample]');
  if(action){visited.add(action.dataset.sample);document.getElementById('result').hidden=false}
- if(e.target.closest('[data-contact]'))contactAuthor()
+
 })
 
 function installGuide(){
- const dialog=document.getElementById('contact');
+ const dialog=document.getElementById('install-help');
  const site='https://xiaosirongyao.github.io/steam-game-marketing/downloads/';
  const anchor=(url,label,css='')=>`<a data-repo="true" class="${css}" href="${url}" target="_blank" rel="noreferrer">${label}</a>`;
  dialog.innerHTML=`<div class="stack"><div class="between"><h2>${T('安装前请先看','Before installing')}</h2><button class="bare" data-close aria-label="${T('关闭','Close')}">✕</button></div>

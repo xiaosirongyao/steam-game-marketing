@@ -22,8 +22,9 @@ class Setup : Form {
  TextBox title=new TextBox(),steam=new TextBox(),tagline=new TextBox(),status=new TextBox();
  CheckBox docker=new CheckBox(),ai=new CheckBox();
  Panel body=new Panel();
- Button next,back,lang;
+ Button next,back,lang,tutorial;
  Label head,step;
+ const string TutorialUrl="https://xiaosirongyao.github.io/steam-game-marketing/start/";
  const string DockerUrl="https://docs.docker.com/desktop/setup/install/windows-install/";
  static readonly Color red=Color.FromArgb(180,30,39);
  Color purple=Color.FromArgb(91,72,224);
@@ -54,6 +55,7 @@ class Setup : Form {
   ClientSize=new Size(728,578); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   TextAt(this,"◩  Launchroom",34,22,370,36,16,true).ForeColor=purple;
+  tutorial=Btn(this,"新手视频 ↗",400,19,150,false,()=>Browse(TutorialUrl));
   lang=Btn(this,"English",571,19,120,false,()=>{en=!en;Render();});
   step=TextAt(this,"",35,69,600,24,10,true);step.ForeColor=purple;
   head=TextAt(this,"",32,95,675,47,18,true);
@@ -71,7 +73,7 @@ class Setup : Form {
   Render();
  }
  void Render(){
-  body.Controls.Clear();lang.Text=T("English","中文");back.Text=T("上一步","Back");back.Visible=stage>0&&stage<3;next.Visible=true;
+  body.Controls.Clear();tutorial.Text=T("新手视频 ↗","Guide · 中文 ↗");lang.Text=T("English","中文");back.Text=T("上一步","Back");back.Visible=stage>0&&stage<3;next.Visible=true;
   step.Text=stage<4?("0"+(stage+1)+"    /    04    ━━━━━━━"):"✓   READY";
   next.Text=T("下一步   →","Continue   →");
   if(stage==0){

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; media-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>新手视频教程 · Launchroom</title><link href="guide.css" rel="stylesheet">
+</head>
+<body>
+<header><div><a class="logo" href="../#zh/"><b>◩</b> Launchroom</a><span>新手视频教程</span></div><div><a href="../#zh/" target="_blank" rel="noreferrer">互动预演 ↗</a><a href="https://github.com/xiaosirongyao/steam-game-marketing#readme" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
+<div class="wrap">
+<aside><nav id="chapters" aria-label="选择一章"></nav><label class="mobile">选你现在要做的事<select id="chapter"></select></label></aside>
+<main>
+<div id="kicker"></div><h1 id="title">新手视频教程</h1><p class="intro" id="intro"></p>
+<div class="stage">
+<div>
+<video controls playsinline preload="metadata" id="video" aria-label="本章无声中文操作视频，逐步文字说明在旁边"></video>
+<div class="videoFoot"><span>无声演示 · 红框指向操作位置</span><a id="save" download>下载本章视频 ↓</a></div>
+</div>
+<section class="card" aria-label="当前步骤">
+<div id="count"></div><h2 id="step"></h2><p id="body"></p>
+<div id="action"></div>
+<div class="both"><button id="prev">← 上一步</button><button id="next" class="primary">下一步 →</button></div>
+</section>
+</div>
+<div class="timeline" id="steps" role="group" aria-label="点选一个步骤"></div>
+<div class="pieces">
+<section id="ok"><h3>✓　做到这里就成功了</h3><p id="done"></p></section>
+<section><h3>卡住了怎么办？</h3><p id="tip"></p></section>
+</div>
+<section id="commands" hidden>
+<h2>Discord 进阶 · 在本机 PowerShell 中操作</h2>
+<p>需要先安装 Python 3.12。打开工作区文件夹，在空白处右键选择「在终端中打开」，确认当前是 PowerShell。以下命令只在自己电脑上运行。第一组创建专用运行环境并安装机器人依赖。</p>
+<pre>python -m venv .bot-venv
+.\.bot-venv\Scripts\python.exe -m pip install -r requirements-bot.txt</pre>
+<p>每次启动再执行下面这一组。在提示时依次填服务器编号、你自己的用户编号和 Bot Token。最后一项会隐藏输入。先用自己的测试服务器，关闭终端或按 Ctrl + C 停止。</p>
+<pre>$env:DISCORD_GUILD_ID = Read-Host "服务器编号"
+$env:DISCORD_ADMIN_USER_IDS = Read-Host "管理员用户编号"
+$token = Read-Host "Bot Token" -AsSecureString
+try {
+    $env:DISCORD_BOT_TOKEN = [Net.NetworkCredential]::new('', $token).Password
+    .\.bot-venv\Scripts\python.exe -m bot.discord_bot
+} finally {
+    Remove-Item Env:DISCORD_BOT_TOKEN -ErrorAction SilentlyContinue
+    $token.Dispose()
+}</pre>
+<p>机器人沿用这台电脑上工作区已有的内部连接配置。不要把令牌存进仓库或粘到公开网页。首次测试前把示例问答换成自己的游戏信息。</p>
+</section>
+<details><summary>我想直接看这一章的所有文字步骤</summary><ol id="all"></ol></details>
+<div id="sources"></div>
+<footer>安装器和工作台使用示例游戏，第三方网站用操作示意图。按钮位置以官网为准。这里不会索取账号、密码或密钥。</footer>
+<noscript>请启用 JavaScript，或在 GitHub 项目中打开图文教程。</noscript>
+</main>
+</div>
+<script src="lessons.js"></script><script src="guide.js"></script></body></html>

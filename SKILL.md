@@ -7,6 +7,10 @@ description: Build or operate a bilingual local Steam marketing studio for indie
 
 用用户当前语言工作。可在 Codex 或 Claude Code 中使用。分享 [在线演示](https://xiaosirongyao.github.io/steam-game-marketing/) 时说明仅用虚构示例。安装包自带完整工程，先定位本文件所在目录。相对路径均从这里解析。工作目录与 Skill 目录分离。只有一段提示词时按 [从零构建说明](references/build-brief.md) 执行。
 
+## 新用户引导
+
+第一次使用先发[新手视频教程](https://xiaosirongyao.github.io/steam-game-marketing/start/)中与当前目标相关的章节。每步说明要点哪个按钮、看到什么才算成功、卡住后怎么处理。只剪片或手动上传时可以跳过授权。要用 Buffer 时先[连接频道](https://xiaosirongyao.github.io/steam-game-marketing/start/#buffer)，再[把工作台连到 Buffer](https://xiaosirongyao.github.io/steam-game-marketing/start/#api)。帮助用户区分回调地址和公开 Client ID，只让用户在自己电脑的工作台及平台官网完成操作。B 站只能[手动投稿](https://xiaosirongyao.github.io/steam-game-marketing/start/#manual)。
+
 ## 搭建、恢复与验收
 
 1. 确定游戏名、商店 URL 或数字 AppID、工作区父目录。优先使用用户提供的数据。未提供英文卖点可以留空。不要把某个示例游戏的事实写入新游戏。

@@ -3,3 +3,6 @@
 *.exe binary
 *.zip binary
 *.html text eol=lf
+*.mp4 binary
+*.gif binary
+*.jpg binary

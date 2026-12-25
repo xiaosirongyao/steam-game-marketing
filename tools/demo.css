@@ -24,11 +24,9 @@
 .image-cut .preview .between,.heading{flex-wrap:wrap}
 main .heading>div:first-child{flex:1 1 325px}
 main .heading:has(a.primary) .badge{display:none}
-#contact .between{flex-wrap:wrap}
-#contact code{color:#4839b6}
-#contact [data-close]{margin:0}
+#install-help .between{flex-wrap:wrap}
+#install-help [data-close]{margin:0}
 header .row{flex-shrink:0;gap:7px}
-header [data-contact]{font-size:13px;color:#4a418e}
 header .btn{font-size:13px}
 @media(max-width:1050px){
  .tour-links{grid-template-columns:1fr 1fr}
@@ -42,7 +40,7 @@ header .btn{font-size:13px}
  .tabs a{font-size:13px;padding:6px 9px}
  header{height:auto;padding:8px 3%}
  header .row{width:100%;justify-content:space-between;gap:5px}
- header .btn,header [data-contact]{padding:5px;font-size:12px}
+ header .btn{padding:5px;font-size:12px}
  .preview>div:first-child{width:100%}
  .stack, .stack>*,.grid>*,.stats>*{min-width:0}
  .tour-foot{flex-wrap:wrap}

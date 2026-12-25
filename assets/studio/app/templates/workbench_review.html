@@ -11,7 +11,7 @@
 {% if p.platform=='tiktok' %}{{note(T('请到 TikTok 官方页面上传并核对自有品牌披露。','Upload on TikTok and review self-promotion disclosure.'))}}{% endif %}
 {% set targets=channels|selectattr('platform','equalto',p.platform)|list %}
 {% if targets and p.platform in ['x','youtube_shorts'] and not blocker and not paused and p.video_path %}
-<form action="/connect/draft/{{p.id}}" method="post" class="row" data-busy>{{token()}}<input name="revision" value="{{revision}}" type="hidden"><select name="channel">{% for c in targets %}<option value="{{c.id}}">{{c.label}} / {{c.name}}</option>{% endfor %}</select><label class="row"><input type="checkbox" name="confirm" value="yes" required>{{T('确认将该视频与文案上传到此账号','Send this video and text to this account')}}</label><button>{{T('存为 Buffer 草稿','Save Buffer draft')}} (≤100 MiB)</button></form>{% endif %}
+<form action="/connect/draft/{{p.id}}" method="post" class="row" data-busy>{{token()}}<input name="revision" value="{{revision}}" type="hidden"><select name="channel">{% for c in targets %}<option value="{{c.id}}">{{c.label}} / {{c.name}}</option>{% endfor %}</select><label class="row"><input type="checkbox" name="confirm" value="yes" required>{{T('确认将该视频与文案上传到此账号','Send this video and text to this account')}}</label><button>{{T('模拟存为 Buffer 草稿','Simulate Buffer draft') if settings.showcase else T('存为 Buffer 草稿','Save Buffer draft')}} (≤100 MiB)</button></form>{% endif %}
 </div></details>{% endfor %}
 {% if blocker %}{{note(blocker if lang=='zh' else 'Review required. Rebuild the clip from verified media and copy.')}}{% elif not paused and rows|selectattr('eligible')|list %}
 <form action="/workbench/{{pack.id}}/release" method="post" class="row" data-busy>{{token()}}<input type="hidden" name="revision" value="{{revision}}">
